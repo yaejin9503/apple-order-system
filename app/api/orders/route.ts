@@ -25,8 +25,8 @@ export async function POST(req: Request) {
       typeof body.quantity !== "number" ||
       typeof body.unit_price !== "number" ||
       typeof body.unit_kg !== "number" ||
-      !body.orderer_name ||
-      !body.orderer_phone ||
+      // !body.orderer_name ||
+      // !body.orderer_phone ||
       !body.receiver_name ||
       !body.receiver_phone ||
       !body.address

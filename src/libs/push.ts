@@ -10,7 +10,7 @@ function configure() {
   const subject = process.env.VAPID_SUBJECT || "mailto:admin@example.com";
 
   if (!publicKey || !privateKey) {
-    throw new Error("VAPID 환경변수가 설정되지 않았습니다.");
+    throw new Error("VAPID 환경변수가 설정되지 않았습니다.!!!");
   }
 
   webpush.setVapidDetails(subject, publicKey, privateKey);

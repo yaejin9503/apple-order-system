@@ -104,7 +104,7 @@ export default async function App() {
               className="text-sm sm:text-base text-gray-600 font-medium"
               style={{ fontFamily: "'Noto Sans KR', sans-serif" }}
             >
-              최상급 품질의 사과를 합리적인 가격으로!
+              과수가 적을수록 사과가 더 큽니다!
             </p>
           </div>
 

@@ -25,12 +25,13 @@ import {
   formatOrdersToForwardAsText,
 } from "@/src/libs/exportOrders";
 
-type FilterKey = "all" | "unpaid" | "unshipped" | "active";
+type FilterKey = "all" | "unpaid" | "unshipped" | "shipped" | "active";
 
 const FILTERS: { key: FilterKey; label: string }[] = [
   { key: "all", label: "전체" },
   { key: "unpaid", label: "입금 전" },
   { key: "unshipped", label: "발송 전" },
+  { key: "shipped", label: "발송완료" },
   { key: "active", label: "취소 제외" },
 ];
 
@@ -72,10 +73,12 @@ export default function AdminOrdersClient({
         return orders.filter((o) => !o.paid && !o.cancelled);
       case "unshipped":
         return orders.filter((o) => !o.shipped && !o.cancelled);
+      case "shipped":
+        return orders.filter((o) => o.shipped && !o.cancelled);
       case "active":
         return orders.filter((o) => !o.cancelled);
       default:
-        return orders;
+        return orders.filter((o) => !o.shipped && !o.cancelled);
     }
   }, [orders, filter]);
 
@@ -203,7 +206,7 @@ export default function AdminOrdersClient({
       total: orders.length,
       unpaid: orders.filter((o) => !o.paid && !o.cancelled).length,
       unshipped: orders.filter((o) => !o.shipped && !o.cancelled).length,
-      cancelled: orders.filter((o) => o.cancelled).length,
+      shipped: orders.filter((o) => o.shipped && !o.cancelled).length,
     }),
     [orders],
   );
@@ -268,7 +271,7 @@ export default function AdminOrdersClient({
           <StatCard label="전체" value={counts.total} color="gray" />
           <StatCard label="입금 전" value={counts.unpaid} color="red" />
           <StatCard label="발송 전" value={counts.unshipped} color="orange" />
-          <StatCard label="취소" value={counts.cancelled} color="purple" />
+          <StatCard label="발송 완료" value={counts.shipped} color="green" />
         </div>
 
         {/* Filters + Export */}
@@ -479,13 +482,13 @@ function StatCard({
 }: {
   label: string;
   value: number;
-  color: "gray" | "red" | "orange" | "purple";
+  color: "gray" | "red" | "orange" | "green";
 }) {
   const colors = {
     gray: "bg-white text-gray-700",
     red: "bg-red-50 text-red-700 border-red-200",
     orange: "bg-orange-50 text-orange-700 border-orange-200",
-    purple: "bg-purple-50 text-purple-700 border-purple-200",
+    green: "bg-green-50 text-green-700 border-green-200",
   };
   return (
     <div

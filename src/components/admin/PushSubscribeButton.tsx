@@ -125,13 +125,17 @@ export default function PushSubscribeButton() {
     <button
       onClick={isOn ? unsubscribe : subscribe}
       disabled={busy}
-      className={`flex items-center gap-1.5 px-3 py-2 sm:px-4 rounded-full text-sm font-bold transition-colors disabled:opacity-50 ${
+      className={`flex items-center gap-1.5 px-3 py-2 sm:px-4 max-[480px]:px-2 max-[480px]:py-1.5 rounded-full text-sm max-[480px]:text-xs font-bold transition-colors disabled:opacity-50 ${
         isOn
           ? "bg-green-600 hover:bg-green-700 text-white"
           : "bg-white border-2 border-gray-300 text-gray-700 hover:border-green-400"
       }`}
     >
-      {isOn ? <Bell className="w-4 h-4" /> : <BellOff className="w-4 h-4" />}
+      {isOn ? (
+        <Bell className="w-4 h-4 max-[480px]:w-3.5 max-[480px]:h-3.5" />
+      ) : (
+        <BellOff className="w-4 h-4 max-[480px]:w-3.5 max-[480px]:h-3.5" />
+      )}
       <span className="hidden sm:inline">
         {isOn ? "알림 ON" : "알림 받기"}
       </span>

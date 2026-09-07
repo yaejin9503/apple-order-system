@@ -240,24 +240,24 @@ export default function AdminOrdersClient({
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="flex items-center justify-between mb-4 sm:mb-6">
-          <h1 className="text-2xl sm:text-3xl font-black text-red-700 flex items-center gap-2">
-            <Apple className="w-7 h-7 sm:w-8 sm:h-8 fill-current" />
+          <h1 className="max-[480px]:text-lg text-2xl sm:text-3xl font-black text-red-700 flex items-center gap-2">
+            <Apple className="max-[480px]:w-5 max-[480px]:h-5 w-7 h-7 sm:w-8 sm:h-8 fill-current" />
             주문 관리
           </h1>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 max-[480px]:gap-1">
             <PushSubscribeButton />
             <Link
               href="/admin/products"
-              className="flex items-center gap-1 sm:gap-2 bg-amber-600 hover:bg-amber-700 text-white px-3 py-2 sm:px-4 rounded-full text-sm font-bold transition-colors"
+              className="flex items-center gap-1 sm:gap-2 bg-amber-600 hover:bg-amber-700 text-white px-3 py-2 sm:px-4 max-[480px]:px-2 max-[480px]:py-1.5 rounded-full text-sm max-[480px]:text-xs font-bold transition-colors"
             >
-              <Package className="w-4 h-4" />
+              <Package className="w-4 h-4 max-[480px]:w-3.5 max-[480px]:h-3.5" />
               상품 관리
             </Link>
             <button
               onClick={handleLogout}
-              className="flex items-center gap-1 sm:gap-2 bg-gray-700 hover:bg-gray-800 text-white px-3 py-2 sm:px-4 rounded-full text-sm font-bold transition-colors"
+              className="flex items-center gap-1 sm:gap-2 bg-gray-700 hover:bg-gray-800 text-white px-3 py-2 sm:px-4 max-[480px]:px-2 max-[480px]:py-1.5 rounded-full text-sm max-[480px]:text-xs font-bold transition-colors"
             >
-              <LogOut className="w-4 h-4" />
+              <LogOut className="w-4 h-4 max-[480px]:w-3.5 max-[480px]:h-3.5" />
               로그아웃
             </button>
           </div>

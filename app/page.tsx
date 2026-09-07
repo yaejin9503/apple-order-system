@@ -4,6 +4,7 @@ import { createClient } from "@/src/libs/supabase/server";
 import {
   PRODUCT_CATEGORIES,
   ProductCategoryMeta,
+  formatPrice,
 } from "@/src/libs/productCategories";
 import { Product, ProductCategory } from "@/src/types/product";
 import { Apple, Truck, Star } from "lucide-react";
@@ -107,19 +108,26 @@ export default async function App() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-8">
-            {PRODUCT_CATEGORIES.map((cat) => {
-              const items = grouped[cat.key];
-              if (items.length === 0) return null;
-              return (
-                <CategorySection
-                  key={cat.key}
-                  category={cat}
-                  products={items}
-                />
-              );
-            })}
-          </div>
+          {(() => {
+            const visibleCategories = PRODUCT_CATEGORIES.filter(
+              (cat) => grouped[cat.key].length > 0,
+            );
+            const gridColsClass =
+              GRID_COLS_MAP[visibleCategories.length] ?? "grid-cols-1";
+            return (
+              <div
+                className={`grid ${gridColsClass} gap-4 sm:gap-6 mb-6 sm:mb-8`}
+              >
+                {visibleCategories.map((cat) => (
+                  <CategorySection
+                    key={cat.key}
+                    category={cat}
+                    products={grouped[cat.key]}
+                  />
+                ))}
+              </div>
+            );
+          })()}
 
           {/* Notice */}
           <div className="bg-gradient-to-r from-yellow-100 to-yellow-50 border-2 border-yellow-500 p-4 sm:p-6 rounded-2xl shadow-md mb-6 sm:mb-8">
@@ -175,6 +183,13 @@ export default async function App() {
   );
 }
 
+const GRID_COLS_MAP: Record<number, string> = {
+  1: "grid-cols-1",
+  2: "grid-cols-1 md:grid-cols-2",
+  3: "grid-cols-1 md:grid-cols-2 lg:grid-cols-3",
+  4: "grid-cols-1 md:grid-cols-2 lg:grid-cols-4",
+};
+
 const HEADER_GRADIENTS: Record<ProductCategoryMeta["color"], string> = {
   red: "from-red-600 to-red-500",
   orange: "from-orange-600 to-orange-500",
@@ -218,7 +233,7 @@ function CategorySection({
           <PriceRow
             key={product.id}
             label={product.label}
-            price={product.price_text}
+            price={formatPrice(product.price)}
             color={category.color}
             isFirst={index === 0}
           />

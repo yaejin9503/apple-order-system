@@ -39,6 +39,13 @@ const PRICE_COLORS: Record<ProductCategoryMeta["color"], string> = {
   green: "text-green-700",
 };
 
+const GRID_COLS_MAP: Record<number, string> = {
+  1: "grid-cols-1",
+  2: "grid-cols-1 sm:grid-cols-2",
+  3: "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3",
+  4: "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4",
+};
+
 export default function ProductSelector({
   selectedProduct,
   onProductSelect,
@@ -60,7 +67,15 @@ export default function ProductSelector({
         🍎 상품 선택 <span className="text-red-600">*</span>
       </h2>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+      <div
+        className={`grid ${
+          GRID_COLS_MAP[
+            PRODUCT_CATEGORIES.filter(
+              (cat) => grouped[cat.key].length > 0,
+            ).length
+          ] ?? "grid-cols-1"
+        } gap-3 sm:gap-4`}
+      >
         {PRODUCT_CATEGORIES.map((cat) => {
           const items = grouped[cat.key];
           if (items.length === 0) return null;

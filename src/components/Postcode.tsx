@@ -2,6 +2,9 @@
 
 import DaumPostcodeEmbed from "react-daum-postcode";
 
+const POSTCODE_SCRIPT_URL =
+  "https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js";
+
 interface PostcodeProps {
   isOpen: boolean;
   onClose: () => void;
@@ -43,6 +46,7 @@ export const Postcode = ({ isOpen, onClose, onComplete }: PostcodeProps) => {
           주소 검색
         </h3>
         <DaumPostcodeEmbed
+          scriptUrl={POSTCODE_SCRIPT_URL}
           onComplete={handleComplete}
           style={{ width: "100%", height: "500px" }}
         />

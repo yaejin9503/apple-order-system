@@ -1,5 +1,6 @@
 import { ImageWithFallback } from "@/src/components/ImageWithFallback";
 import AccountInfo from "@/src/components/order/AccountInfo";
+import OrderNavButton from "@/src/components/order/OrderNavButton";
 import { createClient } from "@/src/libs/supabase/server";
 import {
   PRODUCT_CATEGORIES,
@@ -8,7 +9,6 @@ import {
 } from "@/src/libs/productCategories";
 import { Product, ProductCategory } from "@/src/types/product";
 import { Apple, Truck, Star } from "lucide-react";
-import Link from "next/link";
 
 export const dynamic = "force-dynamic";
 
@@ -62,14 +62,6 @@ export default async function App() {
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
-
-          {/* Floating Apples Decoration */}
-          <div className="absolute top-3 left-3 sm:top-6 sm:left-6">
-            <Apple className="w-10 h-10 sm:w-16 sm:h-16 text-red-500 fill-current drop-shadow-lg" />
-          </div>
-          <div className="absolute top-6 left-16 sm:top-12 sm:left-28">
-            <Apple className="w-8 h-8 sm:w-12 sm:h-12 text-green-500 fill-current drop-shadow-lg" />
-          </div>
 
           <div className="absolute bottom-0 left-0 right-0 px-4 py-3 sm:px-8 sm:py-6">
             <div className="flex items-end justify-between">
@@ -155,27 +147,7 @@ export default async function App() {
 
           {/* Order Button */}
           <div className="flex justify-center">
-            <Link href="/order">
-              <button
-                className="group relative bg-gradient-to-r from-red-600 to-orange-600 text-white px-8 py-4 sm:px-10 sm:py-5 md:px-12 md:py-6 rounded-full text-lg sm:text-xl md:text-2xl font-bold shadow-2xl hover:shadow-red-500/50 transition-all duration-300 hover:scale-105 active:scale-95 overflow-hidden"
-                style={{ fontFamily: "'Noto Sans KR', sans-serif" }}
-              >
-                {/* Animated Background */}
-                <div className="absolute inset-0 bg-gradient-to-r from-orange-600 to-red-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-
-                {/* Button Content */}
-                <span className="relative flex items-center gap-2 sm:gap-3">
-                  <Apple className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 group-hover:rotate-12 transition-transform duration-300" />
-                  주문하러 가기
-                  <span className="inline-block group-hover:translate-x-2 transition-transform duration-300">
-                    →
-                  </span>
-                </span>
-
-                {/* Shine Effect */}
-                <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/30 to-transparent"></div>
-              </button>
-            </Link>
+            <OrderNavButton />
           </div>
         </div>
       </div>

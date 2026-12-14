@@ -14,6 +14,8 @@ import {
   FileText,
   Package,
   MessageSquare,
+  BarChart3,
+  Image as ImageIcon,
 } from "lucide-react";
 import { createClient } from "@/src/libs/supabase/client";
 import { Order } from "@/src/types/order";
@@ -242,13 +244,27 @@ export default function AdminOrdersClient({
       )}
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="flex items-center justify-between mb-4 sm:mb-6">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4 sm:mb-6">
           <h1 className="max-[480px]:text-lg text-2xl sm:text-3xl font-black text-red-700 flex items-center gap-2">
             <Apple className="max-[480px]:w-5 max-[480px]:h-5 w-7 h-7 sm:w-8 sm:h-8 fill-current" />
             주문 관리
           </h1>
-          <div className="flex items-center gap-2 max-[480px]:gap-1">
+          <div className="flex items-center gap-2 max-[480px]:gap-1 flex-wrap">
             <PushSubscribeButton />
+            <Link
+              href="/admin/stats"
+              className="flex items-center gap-1 sm:gap-2 bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 sm:px-4 max-[480px]:px-2 max-[480px]:py-1.5 rounded-full text-sm max-[480px]:text-xs font-bold transition-colors"
+            >
+              <BarChart3 className="w-4 h-4 max-[480px]:w-3.5 max-[480px]:h-3.5" />
+              통계
+            </Link>
+            <Link
+              href="/admin/poster"
+              className="flex items-center gap-1 sm:gap-2 bg-rose-600 hover:bg-rose-700 text-white px-3 py-2 sm:px-4 max-[480px]:px-2 max-[480px]:py-1.5 rounded-full text-sm max-[480px]:text-xs font-bold transition-colors"
+            >
+              <ImageIcon className="w-4 h-4 max-[480px]:w-3.5 max-[480px]:h-3.5" />
+              포스터
+            </Link>
             <Link
               href="/admin/products"
               className="flex items-center gap-1 sm:gap-2 bg-amber-600 hover:bg-amber-700 text-white px-3 py-2 sm:px-4 max-[480px]:px-2 max-[480px]:py-1.5 rounded-full text-sm max-[480px]:text-xs font-bold transition-colors"

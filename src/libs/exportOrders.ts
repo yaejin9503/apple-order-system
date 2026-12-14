@@ -23,13 +23,17 @@ export function formatOrdersToForwardAsText(orders: Order[]): string {
   return target
     .map((o) => {
       const { name, priceText } = splitProduct(o.product);
-      return [
+      const lines = [
         name,
         priceText,
         o.receiver_name,
         o.receiver_phone,
         formatAddress(o),
-      ].join("\n");
+      ];
+      if (o.memo && o.memo.trim()) {
+        lines.push(`메모: ${o.memo.trim()}`);
+      }
+      return lines.join("\n");
     })
     .join("\n\n");
 }

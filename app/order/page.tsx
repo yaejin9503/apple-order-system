@@ -6,7 +6,7 @@ import OrderClient from "./OrderClient";
 
 export const dynamic = "force-dynamic";
 
-const ADDRESS_BOOK_EMAIL = process.env.ADDRESS_BOOK_EMAIL?.trim().toLowerCase();
+const ADDRESS_BOOK_EMAIL = process.env.ㅊ?.trim().toLowerCase();
 
 export default async function OrderPage() {
   const supabase = await createClient();
@@ -23,7 +23,8 @@ export default async function OrderPage() {
   const products = (productsResult.data ?? []) as Product[];
 
   const userEmail = userResult.data.user?.email?.trim().toLowerCase();
-  const isAddressBookUser = !!ADDRESS_BOOK_EMAIL && userEmail === ADDRESS_BOOK_EMAIL;
+  const isAddressBookUser =
+    !!ADDRESS_BOOK_EMAIL && userEmail === ADDRESS_BOOK_EMAIL;
 
   let addressBook: AddressBookEntry[] | null = null;
   if (isAddressBookUser) {
